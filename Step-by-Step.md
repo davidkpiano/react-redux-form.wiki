@@ -20,7 +20,7 @@ The `redux-thunk` middleware is useful for determining the proper action to disp
 
 - `npm install redux-thunk --save`
 
-### 3. :star2: Install [react-redux-form](https://github.com/davidkpiano/react-redux-form)
+### 3. Install [react-redux-form](https://github.com/davidkpiano/react-redux-form)
 
 - `npm install react-redux-form --save`
 
