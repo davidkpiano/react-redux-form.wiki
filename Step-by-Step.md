@@ -51,7 +51,7 @@ class App extends React.Component {
 ReactDOM.render(<App />, document.getElementById('app'));
 ```
 
-5. Setup your store.
+### 5. Setup your store.
 
 Here, you will add the model reducers and form reducers you want to use. As a reminder:
 
@@ -83,7 +83,7 @@ const store = createStore(combineReducers({
 export default store;
 ```
 
-6. Setup your form!
+### 6. Setup your form!
 
 ```js
 import React from 'react';
