@@ -22,7 +22,7 @@ userReducer(initialState, actions.change('user.name', 'Billy'));
 // => { name: 'Billy', age: 0 }
 ```
 
-### `actions.reset(model)`
+## `actions.reset(model)`
 Returns an action object that, when handled by a `modelReducer`, changes the value of the respective model to its initial `value`.
 
 **Arguments:**
@@ -47,7 +47,7 @@ let resetState = counterReducer(nextState,
 // => { count: 10 }
 ```
 
-### `actions.focus(model)`
+## `actions.focus(model)`
 Returns an action object that, when handled by a `formReducer`, changes the `focus` state of the field model in the form to `true`, as well as the corresponding `blur` state to `false`.
 The "focus" state indicates that the field model is the currently focused field in the form.
 
@@ -72,7 +72,7 @@ const Newsletter = (props) => {
 }
 ```
 
-### `actions.blur(model)`
+## `actions.blur(model)`
 Returns an action object that, when handled by a `formReducer`, changes the `blur` state of the field model in the form to `true`, as well as the corresponding `focus` state to `false`. It also indicates that the field model has been `touched`, and will set that state to `true` and the `untouched` state to `false`.
 
 The "blur" state indicates that the field model is not focused.
@@ -80,7 +80,7 @@ The "blur" state indicates that the field model is not focused.
 **Arguments:**
 - `model`: (String) the model indicated as blurred
 
-### `actions.setPristine(model)`
+## `actions.setPristine(model)`
 Returns an action object that, when handled by a `formReducer`, changes the `pristine` state of the field model in the form to `true`, as well as the corresponding `dirty` state to `false`.
 
 The "pristine" state indicates that the user has not interacted with this field model yet.
@@ -88,7 +88,7 @@ The "pristine" state indicates that the user has not interacted with this field 
 **Arguments:**
 - `model`: (String) the model indicated as pristine
 
-### `actions.setDirty(model)`
+## `actions.setDirty(model)`
 Returns an action object that, when handled by a `formReducer`, changes the `dirty` state of the field model in the form to `true`, as well as the corresponding `pristine` state to `false`.
 
 The "dirty" state indicates that the model value has been changed.
@@ -96,7 +96,7 @@ The "dirty" state indicates that the model value has been changed.
 **Arguments:**
 - `model`: (String) the model indicated as dirty
 
-### `actions.setPending(model)`
+## `actions.setPending(model)`
 Returns an action object that, when handled by a `formReducer`, changes the `pending` state of the field model in the form to `true`. It simultaneously sets the `submitted` state to `false`.
 
 This action is useful when asynchronously validating or submitting a model, and is representative of the state between the initial and final state of a field model.
@@ -104,7 +104,7 @@ This action is useful when asynchronously validating or submitting a model, and 
 **Arguments:**
 - `model`: (String) the model indicated as pending
 
-### `actions.setValidity(model, validity)`
+## `actions.setValidity(model, validity)`
 Returns an action object that, when handled by a `formReducer`, changes the `valid` state of the field model in the form to `true` or `false`, based on the `validity` (see below). It simultaneously sets the `errors` on the field model to the inverse of the `validity`.
 
 The `validity` can be an object or a boolean value, indicating which aspects of the field model are valid. A validity object is a key/value pair where the values are functions that return a truthy (if valid) or falsey (if invalid) value.
