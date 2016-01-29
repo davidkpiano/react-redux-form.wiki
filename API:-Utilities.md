@@ -8,15 +8,15 @@ This allows you to safely query field properties, such as `getField(myForm, 'foo
 
 **Remember:** All fields are under the `.fields` property of a given form and are normalized; e.g. `myForm.fields['foo.bar']`.
 
+**Arguments:**
+- `form` - (Object) the form state, as returned from a form reducer
+- `model` - (String) the model represented inside the form
+
 ```js
 // assuming that you have a form model in your state from:
 // { myForm: createFormReducer('myForm') }
 
 import { Field, getField } from 'react-redux-form';
-
-**Arguments:**
-- `form` - (Object) the form state, as returned from a form reducer
-- `model` - (String) the model represented inside the form
 
 // inside your connected component's render() method
 let { myForm } = this.props;
