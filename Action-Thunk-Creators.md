@@ -49,7 +49,7 @@ Dispatches a `change` action that maps the array represented by the `model` thro
 If no `iteratee` is specified, the identity function is used by default.
 
 **Arguments:**
-- `model`: (String) the array model to be maped.
+- `model`: (String) the array model to be mapped.
 - `iteratee = identity`: (Function) the map iteratee function that maps the array represented by the model.
 
 
