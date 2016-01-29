@@ -31,6 +31,7 @@ Heavily inspired by Angular's forms and controls, Redux Simple Form:
 have full control of your model reducer
 
 **Getting Started**
+
 1. Install the prerequisites:
   - `npm install react redux react-redux --save`
   - (recommended) `npm install redux-thunk --save`
