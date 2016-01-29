@@ -50,3 +50,82 @@ class App extends React.Component {
 
 ReactDOM.render(<App />, document.getElementById('app'));
 ```
+
+5. Setup your store.
+
+Here, you will add the model reducers and form reducers you want to use. As a reminder:
+
+- `createModelReducer(model, initialState)` will create a model reducer, and
+- `createFormReducer(model)` will create a form reducer.
+
+A form reducer is _always_ optional, and if you are not concerned with field states such as `focus`, `blur`, `pristine`, `valid`, etc., you can omit it (especially for performance purposes).
+
+**Important:** Make sure that `model` matches the **exact path** to the state. That way, the `<Field>` component will know where to look when connecting the proper state slice with the control components.
+
+```js
+// ./store.js
+import { createStore, combineReducers } from 'redux';
+import {
+  createModelReducer,
+  createFormReducer
+} from 'react-redux-form';
+
+const initialUserState = {
+  firstName: '',
+  lastName: ''
+};
+
+const store = createStore(combineReducers({
+  user: createModelReducer('user', initialUserState),
+  userForm: createFormReducer('user')
+});
+
+export default store;
+```
+
+6. Setup your form!
+
+```js
+import React from 'react';
+import { Field, actions } from 'react-redux-form';
+
+class UserForm extends React.Component {
+  handleSubmit() {
+    let { user, dispatch } = this.props;
+
+    // Do whatever you like in here.
+    // You can use redux simple form actions such as:
+    // actions.setPending('user', true);
+    // actions.setValidity('user.firstName', user.firstName.length > 0);
+    // actions.setSubmitted('user', true);
+    // etc.
+  }
+  render() {
+    let { user } = this.props;
+
+    return (
+      <form onSubmit={() => this.handleSubmit()}>
+        <Field model="user.firstName">
+          <label>First name:</label>
+          <input type="text" />
+        </Field>
+
+        <Field model="user.lastName">
+          <label>Last name:</label>
+          <input type="text" />
+        </Field>
+
+        <button type="submit">
+          Finish registration, { user.firstName } { user.lastName }!
+        </button>
+      </form>
+    );
+  }
+}
+
+function mapStateToProps(state) {
+  return { user: state.user };
+}
+
+export default connect(mapStateToProps)(UserForm);
+```
