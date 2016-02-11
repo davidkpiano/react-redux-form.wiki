@@ -1,8 +1,6 @@
-# Comparison to [Redux-Form](https://github.com/erikras/redux-form)
+## Comparison to [Redux-Form](https://github.com/erikras/redux-form)
 
-<hr class="rf" />
-
-## Initial Setup
+### Redux-Form: Initial Setup
 
 **1. Integrating into Redux**
 
@@ -55,7 +53,7 @@ ContactForm = reduxForm({
 export default ContactForm;
 ```
 
-<hr class="rrf" />
+### React-Redux-Form: Initial Setup
 
 **1. Integrating into Redux**
 
