@@ -84,18 +84,15 @@ export default ContactForm;
 **React-Redux-Form:**
 
 - The `<Field model="..." />` component is used to map actions and props to child controls inside the Field.
-- The `props` on the form are irrelevant - they are hydrated the same as any normal `connect()`ed component.
-- If props from the Redux state aren't needed, the form component doesn't even have to be `connect()`ed.
+- The `props` on the parent component are irrelevant - they are hydrated the same as any normal `connect()`ed component, if connected via `react-redux`.
+- If props from the Redux state aren't needed, the form component does not have to be `connect()`ed.
 
 ```js
 import React from 'react';
 import { Field } from 'react-redux-form';
-import { connect } from 'react-redux'; // not always necessary
 
 class ContactForm extends React.Component {
   render() {
-    const { user } = this.props; // only if needed elsewhere
-
     return (
       <form>
         <Field model="user.firstName">
@@ -116,7 +113,5 @@ class ContactForm extends React.Component {
   }
 }
 
-const selector = ({ user }) => ({ user });
-
-export default connect(selector)(ContactForm);
+export default ContactForm;
 ```
