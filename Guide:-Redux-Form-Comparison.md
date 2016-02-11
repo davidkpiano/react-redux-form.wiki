@@ -53,6 +53,8 @@ ContactForm = reduxForm({
 export default ContactForm;
 ```
 
+***
+
 ### React-Redux-Form: Initial Setup
 
 **1. Integrating into Redux**
