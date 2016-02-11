@@ -1,8 +1,10 @@
 ## Comparison to [Redux-Form](https://github.com/erikras/redux-form)
 
-### Redux-Form: Initial Setup
+### Integrating into Redux
 
-**1. Integrating into Redux**
+**Redux-Form:**
+
+- A single `formReducer` is provided, where you are expected to keep the entire form state.
 
 ```js
 import {createStore, combineReducers} from 'redux';
@@ -16,7 +18,33 @@ const reducer = combineReducers(reducers);
 const store = createStore(reducer);
 ```
 
-**2. Integrating into React**
+**React-Redux-Form:**
+
+- Reducers are separated into "model reducers" and "form reducers".
+- Multiple model/form reducers can be present in the store.
+- For any model action besides `change` and `reset`, [redux-thunk middleware](https://github.com/gaearon/redux-thunk) is required.
+
+```js
+import {createStore, combineReducers, applyMiddleware} from 'redux';
+import {createModelReducer, createFormReducer} from 'react-redux-form';
+import thunk from 'redux-thunk';
+
+const reducers = {
+  user: createModelReducer('user'),
+  userForm: createFormReducer('userForm'),
+  login: createModelReducer('login'),
+  loginForm: createModelReducer('loginForm'),
+  // ...
+};
+const reducer = combineReducers(reducers);
+const store = applyMiddleware(thunk)(createStore)(reducer);
+```
+
+### Integrating into React
+**Redux-Form:**
+
+- The `reduxForm()` component decorator is used to hydrate the `props` with the field components and various functions that can be performed on the form.
+- Fields are made by adding props to existing controls via the `{...spread}` operator.
 
 ```js
 import React from 'react';
@@ -53,29 +81,12 @@ ContactForm = reduxForm({
 export default ContactForm;
 ```
 
-***
+**React-Redux-Form:**
 
-### React-Redux-Form: Initial Setup
+- The `<Field model="..." />` component is used to map actions and props to child controls inside the Field.
+- The `props` on the form are irrelevant - they are hydrated the same as any normal `connect()`ed component.
+- If props from the Redux state aren't needed, the form component doesn't even have to be `connect()`ed.
 
-**1. Integrating into Redux**
-
-```js
-import {createStore, combineReducers, applyMiddleware} from 'redux';
-import {createModelReducer, createFormReducer} from 'react-redux-form';
-import thunk from 'redux-thunk';
-
-const reducers = {
-  user: createModelReducer('user'),
-  userForm: createFormReducer('userForm'),
-  login: createModelReducer('login'),
-  loginForm: createModelReducer('loginForm'),
-  // ...
-};
-const reducer = combineReducers(reducers);
-const store = applyMiddleware(thunk)(createStore)(reducer);
-```
-
-**2. Integrating into React**
 ```js
 import React from 'react';
 import { Field } from 'react-redux-form';
