@@ -81,3 +81,88 @@ getField(userForm, 'email').errors;
 userForm.valid;
 // => false
 ```
+
+## Async Validity
+
+There are multiple ways you can handle setting validity asynchronously, in that as long as `setValidity()` is dispatched, the validity will be updated. However, it's generally a good idea to dispatch `setPending(model, pending)` to indicate that the model is currently being asynchronously validated.
+
+Here's a solution using an action thunk creator (with `redux-thunk`):
+
+```js
+// username-actions.js
+import { actions } from 'react-redux-form';
+
+export function checkAvailability(username) {
+  return (dispatch) => {
+    dispatch(actions.setPending('user.username', true));
+
+    // some asynchronous validation function that returns a promise
+    asyncCheckUsername(username)
+      .then((response) => {
+         dispatch(actions.setValidity('user.username', {
+           available: response.available
+         });
+
+         dispatch(actions.setPending('user.username', false));
+      });
+  }
+}
+```
+
+Alternatively, the `asyncSetValidity(model, validator)` action thunk creator does the above by using the `done` callback as the second argument to `validator(value, done)`:
+
+```js
+import { actions } from 'react-redux-form';
+
+// wherever validation occurs...
+const { user, dispatch } = this.props;
+
+dispatch(actions.setAsyncValidity('user.username', (value, done) => {
+  asyncCheckUsername(value)
+    .then((response) => done({ available: response.available });
+}));
+```
+
+## Validation with `<Field>` component
+
+The `<Field>` component accepts a few validation-specific props:
+
+- `validators` - an object with key-value pairs:
+  - **validation key** (string) and
+  - **validator** (function) - a function that takes in the model `value` and returns a boolean (true/false if valid/invalid)
+- `asyncValidators` - an object with key-value pairs:
+  - **validation key** (string) and
+  - **validator** (function) - a function that takes in the model `value` and the `done` callback, similar to `asyncSetValidity(value, done)`
+- `validateOn` and `asyncValidateOn` - event to indicate when to validate:
+  - `"change"` (default)
+  - `"focus"`
+  - `"blur"`
+
+Here's an example with the above email and username fields:
+
+```js
+import { Field } from 'react-redux-form';
+import validator from 'validator';
+
+// in the component's render() method:
+<Field model="user.email"
+  validators={{
+    required: (val) => val && val.length,
+    valid: validator.isEmail
+  }}
+  validateOn="blur">
+  <input type="email" />
+</Field>
+
+<Field model="user.username"
+  validators={{
+    required: (val) => val && val.length
+  }}
+  asyncValidators={{
+    available: (val, done) => asyncCheckUsername(val)
+      .then(res => done(res.available))
+  }}
+  asyncValidateOn="blur">
+  <input type="text" />
+</Field>
+```
