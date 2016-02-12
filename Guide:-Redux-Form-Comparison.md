@@ -1,5 +1,30 @@
 ## Comparison to [Redux-Form](https://github.com/erikras/redux-form)
 
+### Summary
+Redux Form and React Redux Form both operate on similar principles: attaching bound, connected actions to props that are passed into form controls. Redux Form is great for forms that have a straightforward workflow and align with the examples shown in [the documentation](http://erikras.github.io/redux-form), and works well for combining model and form state, whereas React Redux Form is great for forms with complex behavior, deep models, and custom reducers, with separation of model and form state.
+
+**Redux Form** answers the question, "How can I accomplish this form/field behavior in the API?", and **React Redux Form** answers the question, "How can the API help me accomplish this form/field behavior in vanilla Redux?"
+
+### Main Differences
+- **Redux Form** primarily consists of two things: a single form reducer and a component decorator.
+- **React Redux Form** is a collection of model/form reducer _creators_ and model/form action creators (and action thunk creators).
+- **Redux Form** nests model state inside the form state, and model values are accessible via `fields.<model>.value`.
+- **React Redux Form** separates model and form state, allowing full ownership of the model separate from form and enabling existing reducers to be used.
+- **Redux Form** connects controls by attaching bound actions to the control props via the `{...spread}` operator.
+- **React Redux Form** connects controls with a higher-order `<Field model="...">` component, or manually:
+  - `<input onChange={(e) => dispatch(actions.change('my.model', e))} />`
+- **Redux Form** validation is configured from the component decorator as a single function.
+- **React Redux Form** validation is handled through the `setValidity(model, validity)` action, and can be configured to validate per key for a model, such as `setValidity('my.model', { required: true, length: false })`
+- **Redux Form** submission is handled via the provided `handleSubmit()` prop function passed in through the decorated component, with a callback (that might return a promise) passed in to `handleSubmit()`.
+- **React Redux Form** submission is unopinionated, as you can grab the plain model from the connected form's props and handle submission however you want. A few helper actions are provided that updates the form state:
+  - `setValidity` and `asyncSetValidity`
+  - `setPending`
+  - `setSubmitted`
+- **Redux Form** works with React Native. For 3rd-party components that have custom `on<Event>` props, you must map the bound field actions to each event.
+- **React Redux Form** provides `createFieldClass(...)` to create custom `<Field />` components to map props to React Native and 3rd-party components.
+- **Redux Form** model shape must be declared in the component decorator.
+- **React Redux Form** works with any model shape, even if it's dynamic, and can operate on any part of the state, even in reducers that are deeply nested in the state.
+
 ### Integrating into Redux
 
 **Redux-Form:**
