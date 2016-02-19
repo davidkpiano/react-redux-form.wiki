@@ -69,3 +69,58 @@ To see all the React Native prop mappings, [view the source code](https://github
 
 ## Custom Components
 
+For all other custom and 3rd-party components, such as [react-bootstrap](https://react-bootstrap.github.io/) and [material-ui](http://www.material-ui.com/#/), custom `<Field>` adapters can be created using `createFieldClass()` to map standard props to custom props.
+
+The `createFieldClass()` function accepts one argument: a component-prop `{ key: value }` mapping where the:
+
+- `key` is the component name, and the
+- `value` is a function that takes in the _existing_ prop mapping and returns a _new_ prop mapping.
+
+For example, the React Native `<PickerIOS />` component has an `onValueChange` event handler prop and a `selectedValue` prop. We want to map these "custom" event handler props to behave like the standard props:
+
+- `onValueChange` should be mapped to `onChange`
+- `selectedValue` should be mapped to `value`
+
+This is all done in the component-prop mapping:
+
+```js
+import { createFieldClass } from 'react-redux-form';
+
+const NativeField = createFieldClass({
+  'PickerIOS': (props) => ({
+    onValueChange: props.onChange,
+    selectedValue: props.modelValue
+  })
+});
+
+// in the component's render() method:
+<NativeField model="...">
+  <PickerIOS>
+    ...
+  </PickerIOS>
+</NativeField>
+```
+
+Now, if you know for certain that a custom component has the same property mappings as an existing native (DOM) control, the `controls` component-props mapping can be imported for convenience, which contains the following mappings:
+
+- `"text"` for `<input type="text" />` and all other text-based `<input />` elements (like `type="color"`, etc.)
+- `"textarea"` for `<textarea />`
+- `"checkbox"` for `<input type="checkbox" />`
+- `"radio"` for `<input type="radio" />`
+- `"select"` for `<select> ... </select>`
+
+For example, in [material-ui](http://www.material-ui.com/#/), the `TextField` component has the same event handler props as `<input type="text" />` (`onChange`, `onBlur`, `onFocus`, etc.), so mapping is straightforward with `controls`:
+
+```js
+import { createFieldClass, controls } from 'react-redux-form';
+import TextField from 'material-ui/lib/text-field';
+
+const MaterialField = createFieldClass({
+  'TextField': controls.text
+});
+
+// render():
+<MaterialField model="...">
+  <TextField />
+</MaterialField>
+```
