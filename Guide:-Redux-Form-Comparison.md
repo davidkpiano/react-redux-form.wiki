@@ -58,7 +58,7 @@ const reducers = {
   user: createModelReducer('user'),
   userForm: createFormReducer('userForm'),
   login: createModelReducer('login'),
-  loginForm: createModelReducer('loginForm'),
+  loginForm: createFormReducer('login'),
   // ...
 };
 const reducer = combineReducers(reducers);
