@@ -7,7 +7,7 @@ let initialUser = {
   firstName: '',
   lastName: ''
 };
-````
+```
 
 You can create a form reducer that responds only to field actions to models that modify the user like this:
 
