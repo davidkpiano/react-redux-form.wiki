@@ -15,7 +15,7 @@ You can create a form reducer that responds only to field actions to models that
 import { createFormReducer } from 'react-redux-form';
 
 const userFormReducer = createFormReducer('user');
-````
+```
 
 Now when you dispatch a field action to the `'user'`, such as `focus('user.firstName')` or `setDirty('user.lastName')`, the `userFormReducer` will update the user form state.
 
