@@ -1,1 +1,1 @@
-Please read the official documentation here: davidkpiano.github.io/react-redux-form/docs.html
+Please read the official documentation here: http://davidkpiano.github.io/react-redux-form/docs.html
